@@ -1358,6 +1358,8 @@ window.openDetails = async function(modId, options = {}) {
     }
     const extraFilesList = Array.isArray(rawExtraFiles) ? rawExtraFiles : [];
 
+    // v7.0 — أي عداد تحميل جاري (للعبة سابقة) كيتلغى قبل ما نبدلو الروابط
+    cancelDownloadCountdown();
     pendingDownload = {
         primary: primaryUrl,
         drive: safeUrl(mod.link_drive),
@@ -1483,6 +1485,8 @@ window.openDetails = async function(modId, options = {}) {
 };
 
 window.closeModal = function() {
+    // v7.0 — إغلاق المودال كيلغي أي عداد تحميل جاري (ما يبداش التنزيل بعد الإغلاق)
+    cancelDownloadCountdown();
     const modal = document.getElementById('modModal');
     // v6.7.1 — واش كان المودال مفتوح قبل الإغلاق (باش نزامن الـ history)
     const wasOpen = !!(modal && modal.classList.contains('show'));
@@ -1571,6 +1575,162 @@ window.handleDownloadClick = async function(e) {
         console.error("Increment error:", err);
     }
 };
+
+// ==========================================================
+// v7.0 — عدّاد 7 ثوانٍ قبل كل تحميل (داخل مودال اللعبة، بنفس ستايل الموقع)
+// كيشمل: الزر الأخضر الرئيسي + أزرار الملفات الإضافية (#extraDownloadButtons)
+// + السيرفرات البديلة (Drive / Mega).
+// - النقرة كتتعترض فمرحلة capture: الرابط ما كيتبعش قبل ما يسالي العداد.
+// - ملي يوصل 0: كيتحسب التحميل (handleDownloadClick بلا تغيير) وكيبدا
+//   التنزيل فنفس التبويب بنقرة برمجية على رابط مباشر rel="noreferrer".
+// - إغلاق المودال / فتح لعبة أخرى / زر "إلغاء" كيلغي العداد.
+// ==========================================================
+const DOWNLOAD_COUNTDOWN_SECONDS = 7;
+let _dlCountdown = null;     // { timer, url, modId, box, label }
+let _dlBypassClick = false;  // النقرة النهائية كتدوز بلا ما يعترضها العداد
+
+function ensureCountdownStyles() {
+    if (document.getElementById('dlCountdownStyles')) return;
+    const st = document.createElement('style');
+    st.id = 'dlCountdownStyles';
+    st.textContent = `
+.dl-countdown-box{direction:rtl;margin:10px 0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--primary,#22c55e);color:var(--text-white,#fff);font-weight:700;font-size:.95rem;line-height:1.6;width:100%;box-sizing:border-box;clear:both}
+.dl-countdown-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dl-countdown-num{display:inline-block;min-width:1.6em;text-align:center;margin-inline-start:6px;padding:0 6px;border-radius:8px;background:var(--primary,#22c55e);color:#0b0c0e;font-weight:800}
+.dl-countdown-cancel{background:transparent;border:1px solid var(--text-gray,#9ca3af);color:var(--text-gray,#9ca3af);border-radius:8px;padding:2px 10px;font:inherit;font-size:.8rem;cursor:pointer}
+.dl-countdown-cancel:hover{color:#fff;border-color:#fff}
+.dl-countdown-bar{height:4px;margin-top:10px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.dl-countdown-fill{height:100%;width:100%;background:var(--primary,#22c55e);border-radius:4px}
+`;
+    document.head.appendChild(st);
+}
+
+function cancelDownloadCountdown() {
+    if (_dlCountdown) {
+        clearInterval(_dlCountdown.timer);
+        _dlCountdown = null;
+    }
+    document.querySelectorAll('.dl-countdown-box').forEach(b => b.remove());
+}
+
+function startDownloadCountdown(anchor, url) {
+    if (_dlCountdown) return; // عداد جاري: النقرات الزايدة كتتجاهل (بلا تنقل)
+    ensureCountdownStyles();
+    // نفرّغو أي صندوق قديم (مثلاً رسالة "بدأ التحميل" ديال تحميل سابق)
+    document.querySelectorAll('.dl-countdown-box').forEach(b => b.remove());
+
+    let remaining = DOWNLOAD_COUNTDOWN_SECONDS;
+
+    const box = document.createElement('div');
+    box.className = 'dl-countdown-box';
+    box.setAttribute('role', 'status');
+    box.setAttribute('aria-live', 'polite');
+
+    const row = document.createElement('div');
+    row.className = 'dl-countdown-row';
+    const label = document.createElement('span');
+    label.appendChild(document.createTextNode('جاري تجهيز رابط التحميل...'));
+    const num = document.createElement('span');
+    num.className = 'dl-countdown-num';
+    num.textContent = String(remaining);
+    label.appendChild(num);
+    const cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button';
+    cancelBtn.className = 'dl-countdown-cancel';
+    cancelBtn.textContent = 'إلغاء';
+    cancelBtn.addEventListener('click', () => {
+        cancelDownloadCountdown();
+        if (anchor && typeof anchor.focus === 'function') anchor.focus();
+    });
+    row.append(label, cancelBtn);
+
+    const bar = document.createElement('div');
+    bar.className = 'dl-countdown-bar';
+    const fill = document.createElement('div');
+    fill.className = 'dl-countdown-fill';
+    bar.appendChild(fill);
+    box.append(row, bar);
+
+    // الصندوق كيتحط تحت الزر اللي تضغط عليه (أو تحت حاويتو إلا كانت flex/grid)
+    let host = anchor;
+    const parentDisplay = anchor.parentElement ? getComputedStyle(anchor.parentElement).display : '';
+    if (/flex|grid/.test(parentDisplay)) host = anchor.parentElement;
+    host.insertAdjacentElement('afterend', box);
+
+    // شريط التقدم: من 100% لـ 0% فـ 7 ثوانٍ
+    fill.style.transition = 'width ' + DOWNLOAD_COUNTDOWN_SECONDS + 's linear';
+    void fill.offsetWidth;
+    fill.style.width = '0%';
+
+    if (typeof box.scrollIntoView === 'function') box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+
+    const timer = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+            finishDownloadCountdown();
+            return;
+        }
+        num.textContent = String(remaining);
+    }, 1000);
+
+    _dlCountdown = { timer, url, modId: activeMod ? activeMod.id : null, box, label };
+}
+
+function finishDownloadCountdown() {
+    const cd = _dlCountdown;
+    if (!cd) return;
+    clearInterval(cd.timer);
+    _dlCountdown = null;
+
+    // احتياط: إلا تبدلات اللعبة النشطة، ما نبداوش تنزيل ديال لعبة أخرى
+    if (!activeMod || activeMod.id !== cd.modId) {
+        cd.box.remove();
+        return;
+    }
+
+    cd.label.textContent = 'بدأ التحميل ✅';
+    const cancelBtn = cd.box.querySelector('.dl-countdown-cancel');
+    if (cancelBtn) cancelBtn.remove();
+    setTimeout(() => cd.box.remove(), 3000);
+
+    // منطق عداد التحميلات كيبقى هو هو (handleDownloadClick بلا تغيير)،
+    // كيتنادى هنا ملي كيبدا التنزيل فعلاً.
+    const primaryUrl = safeUrl(activeMod.download_type === 'storage' ? activeMod.file_url : activeMod.external_url);
+    if (primaryUrl) {
+        Promise.resolve(window.handleDownloadClick()).catch(() => {});
+    }
+
+    // التنزيل: رابط مباشر فنفس التبويب (بلا target)، rel="noreferrer" بحال v6.9
+    const a = document.createElement('a');
+    a.href = cd.url;
+    a.rel = 'noreferrer';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    _dlBypassClick = true;
+    try {
+        a.click();
+    } finally {
+        _dlBypassClick = false;
+        a.remove();
+    }
+}
+
+function handleCountdownClick(e) {
+    if (_dlBypassClick) return;
+    if (e.type === 'auxclick' && e.button !== 1) return; // الضغطة الوسطى كتتعامل بحال النقرة
+    const t = e.target && e.target.closest
+        ? e.target.closest('#modalDirectDownloadBtn, #driveDownloadLink, #megaDownloadLink, #extraDownloadButtons a')
+        : null;
+    if (!t) return;
+    // getAttribute (ماشي t.href): '#' كيتحل لرابط كامل وكيدوز من safeUrl
+    const url = safeUrl(t.getAttribute('href'));
+    if (!url) return; // بلا رابط حقيقي: السلوك القديم (تنبيه "ما كاينش رابط")
+    e.preventDefault();
+    e.stopImmediatePropagation(); // كيمنع onclick/المستمعين القدام باش ما يتعاودش العد
+    startDownloadCountdown(t, url);
+}
+document.addEventListener('click', handleCountdownClick, true);
+document.addEventListener('auxclick', handleCountdownClick, true);
 
 // 5. الإبلاغ عن رابط معطل
 window.reportCurrentMod = async function() {

@@ -1970,3 +1970,123 @@ document.addEventListener('keydown', e => {
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
+
+// ===== app-patch.js (additive, Claude 11 Dec 2026) =====
+(function () {
+  'use strict';
+  var VIEWS = ['home', 'requests', 'about', 'contact'];
+  var TOGGLERS = '#navToggle, .bn-more';
+  var lastOpener = null;
+  function $(sel) { return document.querySelector(sel); }
+  function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function closest(el, sel) { return el && el.closest ? el.closest(sel) : null; }
+  function isOpen() { var sheet = $('.nav-links'); return !!sheet && sheet.classList.contains('open'); }
+  function setOpen(open) {
+    var sheet = $('.nav-links'); if (!sheet) return;
+    sheet.classList.toggle('open', open);
+    $$(TOGGLERS).forEach(function (btn) { btn.setAttribute('aria-expanded', String(open)); });
+  }
+  function closeSheet(restoreFocus) {
+    if (!isOpen()) return; setOpen(false);
+    if (restoreFocus && lastOpener && document.contains(lastOpener)) lastOpener.focus();
+  }
+  function normalizeView(value) {
+    var v = String(value || '').replace(/^#/, '').replace(/^view/i, '').toLowerCase();
+    return VIEWS.indexOf(v) > -1 ? v : null;
+  }
+  function viewOf(el) {
+    var data = el.getAttribute('data-view');
+    if (data) return normalizeView(data);
+    var match = /switchView\(\s*['"]([^'"]+)['"]/.exec(el.getAttribute('onclick') || '');
+    return match ? normalizeView(match[1]) : null;
+  }
+  function syncActive(value) {
+    var view = normalizeView(value); if (!view) return;
+    $$('.bn-item, .nav-link').forEach(function (el) {
+      var own = viewOf(el);
+      if (!own) {
+        if (el.classList.contains('bn-item')) { el.classList.remove('active'); el.removeAttribute('aria-current'); }
+        return;
+      }
+      var active = own === view;
+      el.classList.toggle('active', active);
+      if (active) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+    });
+  }
+  function patchSwitchView() {
+    var original = window.switchView;
+    if (typeof original !== 'function' || original.__patched) return;
+    var patched = function (view) { var result = original.apply(this, arguments); syncActive(view); return result; };
+    patched.__patched = true; window.switchView = patched;
+  }
+  function openSearch() {
+    if (typeof window.goToSearch === 'function') { window.goToSearch(); return; }
+    var input = $('#searchInput'); if (!input) return;
+    input.focus({ preventScroll: true }); input.scrollIntoView({ block: 'center' });
+  }
+  document.addEventListener('click', function (e) {
+    var target = e.target;
+    var toggler = closest(target, TOGGLERS);
+    if (toggler) {
+      var next = !isOpen(); lastOpener = toggler;
+      setTimeout(function () {
+        setOpen(next);
+        var closeBtn = $('.nav-links .sheet-close');
+        if (next && closeBtn) setTimeout(function () { closeBtn.focus(); }, 50);
+      }, 0);
+      return;
+    }
+    if (closest(target, '.sheet-close')) { setTimeout(function () { closeSheet(true); }, 0); return; }
+    var search = closest(target, '.bn-search');
+    var viewEl = closest(target, '[data-view]');
+    if (closest(target, '.nav-link') || search || !closest(target, '.nav-links')) {
+      setTimeout(function () { closeSheet(false); }, 0);
+    }
+    if (search && (search.getAttribute('onclick') || '').indexOf('goToSearch') === -1) openSearch();
+    if (viewEl) setTimeout(function () { syncActive(viewEl.getAttribute('data-view')); }, 0);
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.key === 'Esc') closeSheet(true);
+  });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 768) closeSheet(false); });
+  function fillSkeletons(id, className, count) {
+    var grid = document.getElementById(id);
+    if (!grid || grid.children.length || grid.textContent.trim()) return;
+    for (var i = 0; i < count; i++) {
+      var card = document.createElement('div');
+      card.className = className; card.setAttribute('aria-hidden', 'true');
+      grid.appendChild(card);
+    }
+    grid.setAttribute('aria-busy', 'true');
+    if (!window.MutationObserver) return;
+    var observer = new MutationObserver(function () {
+      var hasReal = Array.prototype.some.call(grid.childNodes, function (node) {
+        if (node.nodeType === 3) return !!node.textContent.trim();
+        return node.nodeType === 1 && !node.classList.contains(className);
+      });
+      if (!hasReal && grid.children.length) return;
+      Array.prototype.slice.call(grid.children).forEach(function (child) {
+        if (child.classList.contains(className)) grid.removeChild(child);
+      });
+      grid.removeAttribute('aria-busy'); observer.disconnect();
+    });
+    observer.observe(grid, { childList: true });
+  }
+  function showSkeletons() {
+    ['gamesGrid', 'modsGrid'].forEach(function (id) { fillSkeletons(id, 'skel-card', 6); });
+    ['featuredGrid', 'newGamesGrid', 'trendingGrid'].forEach(function (id) { fillSkeletons(id, 'skel-rail-card', 5); });
+  }
+  window.showSkeletons = showSkeletons;
+  function init() {
+    patchSwitchView(); setOpen(false);
+    var visible = VIEWS.filter(function (v) {
+      var el = document.getElementById('view' + v.charAt(0).toUpperCase() + v.slice(1));
+      return el && !el.hidden && el.offsetParent !== null;
+    })[0];
+    syncActive(visible || 'home'); showSkeletons();
+  }
+  patchSwitchView();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+// END app-patch.js

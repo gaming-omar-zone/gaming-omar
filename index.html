@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-
   <title>Gaming Omar | تحميل ألعاب أندرويد مهكرة ومودات GTA SA الأصلية</title>
   <meta name="description" content="موقع Gaming Omar الرسمي لتحميل أحدث ألعاب الأندرويد المهكرة والأوفلاين، وأقوى مودات GTA San Andreas بروابط مباشرة ومفحوصة 100%.">
   <meta name="keywords" content="العاب اندرويد مهكرة, مودات gta sa, تحميل gta san andreas للاندرويد, apk mod, Gaming Omar">
@@ -16,178 +15,201 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#05070a">
+  <meta name="theme-color" content="#070812">
+  <meta name="color-scheme" content="dark">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="favicon.png">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
-  <link rel="stylesheet" href="style.css?v=6.9">
-
+  <link rel="stylesheet" href="style.css?v=7.1">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
 </head>
 <body>
-
-  <!-- زر التيليجرام العائم المباشر لقناتك -->
-  <a href="https://t.me/gamingomar_official" target="_blank" rel="noopener noreferrer" class="floating-community-btn" title="انضم لقناتنا الرسمية على التيليجرام">
-    <i class="fa-brands fa-telegram"></i>
+  <a class="skip-link" href="#viewHome">تخطي إلى المحتوى</a>
+  <!-- زر التيليجرام العائم -->
+  <a href="https://t.me/gamingomar_official" target="_blank" rel="noopener noreferrer" class="floating-community-btn" title="انضم لقناتنا الرسمية على التيليجرام" aria-label="انضم لقناتنا الرسمية على التيليجرام">
+    <i class="fa-brands fa-telegram" aria-hidden="true"></i>
   </a>
-
-  <!-- شريط التنقل العلوي -->
+  <!-- الهيدر الزجاجي الثابت -->
   <header class="navbar">
     <div class="nav-container">
-      <button class="logo" onclick="switchView('home')" aria-label="الصفحة الرئيسية">
-        <i class="fa-solid fa-gamepad logo-icon"></i>
-        <span>Gaming <span class="highlight">Omar</span></span>
+      <button type="button" class="logo" onclick="switchView('home')" aria-label="الصفحة الرئيسية">
+        <span class="logo-icon" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></span>
+        <span class="logo-text" dir="ltr">Gaming <span class="highlight">Omar</span></span>
       </button>
-
+      <nav class="nav-links" id="navLinks" aria-label="القائمة الرئيسية">
+        <div class="sheet-head">
+          <span class="sheet-title"><i class="fa-solid fa-bars-staggered" aria-hidden="true"></i> القائمة</span>
+          <button type="button" class="sheet-close" aria-label="إغلاق القائمة" onclick="document.getElementById('navLinks').classList.remove('show')">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <a href="#home" class="nav-link active" onclick="switchView('home')"><i class="fa-solid fa-house" aria-hidden="true"></i> الرئيسية</a>
+        <a href="#gamesSection" class="nav-link" onclick="switchView('games')"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> الألعاب</a>
+        <a href="#modsSection" class="nav-link" onclick="switchView('mods')"><i class="fa-solid fa-wrench" aria-hidden="true"></i> المودات</a>
+        <a href="#mods" class="nav-link" onclick="switchView('library')"><i class="fa-solid fa-book-open" aria-hidden="true"></i> المكتبة</a>
+        <a href="#requests" class="nav-link" onclick="switchView('requests')"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> اطلب لعبة</a>
+        <a href="#about" class="nav-link" onclick="switchView('about')"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> من نحن</a>
+        <a href="#contact" class="nav-link" onclick="switchView('contact')"><i class="fa-solid fa-envelope" aria-hidden="true"></i> اتصل بنا</a>
+        <button type="button" class="nav-link nav-link--sheet-only" aria-haspopup="dialog" onclick="document.getElementById('navLinks').classList.remove('show'); openDevModal()"><i class="fa-solid fa-code" aria-hidden="true"></i> تعريف بالمطور</button>
+        <a href="admin.html" class="nav-link admin-btn"><i class="fa-solid fa-lock" aria-hidden="true"></i> لوحة الأدمن</a>
+      </nav>
       <div class="nav-actions">
-        <a class="nav-search-btn" href="admin.html" aria-label="لوحة الأدمن"><i class="fa-solid fa-lock"></i></a>
-        <button class="nav-search-btn" id="navSearchBtn" aria-label="بحث" onclick="goToSearch()">
-          <i class="fa-solid fa-magnifying-glass"></i>
-        </button>
-
-        <button class="nav-toggle" id="navToggle" aria-label="القائمة">
-          <i class="fa-solid fa-bars"></i>
+        <a class="nav-icon-btn nav-admin-icon" href="admin.html" aria-label="لوحة الأدمن"><i class="fa-solid fa-lock" aria-hidden="true"></i></a>
+        <button type="button" class="nav-icon-btn nav-search-btn" id="navSearchBtn" aria-label="بحث" onclick="goToSearch()">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         </button>
       </div>
-
-      <nav class="nav-links" id="navLinks">
-        <a href="#home" class="nav-link active" onclick="switchView('home')"><i class="fa-solid fa-house"></i> الرئيسية</a>
-        <a href="#gamesSection" class="nav-link" onclick="switchView('games')"><i class="fa-solid fa-gamepad"></i> الألعاب</a>
-        <a href="#modsSection" class="nav-link" onclick="switchView('mods')"><i class="fa-solid fa-wrench"></i> المودات</a>
-        <a href="#mods" class="nav-link" onclick="switchView('library')"><i class="fa-solid fa-book-open"></i> المكتبة</a>
-        <a href="#requests" class="nav-link" onclick="switchView('requests')"><i class="fa-solid fa-clipboard-list"></i> اطلب لعبة</a>
-        <a href="#about" class="nav-link" onclick="switchView('about')"><i class="fa-solid fa-circle-info"></i> من نحن</a>
-        <a href="#contact" class="nav-link" onclick="switchView('contact')"><i class="fa-solid fa-envelope"></i> اتصل بنا</a>
-        <a href="admin.html" class="nav-link admin-btn"><i class="fa-solid fa-lock"></i> لوحة الأدمن</a>
-      </nav>
     </div>
   </header>
-
   <!-- الصفحة الرئيسية -->
-  <main id="viewHome">
+  <main id="viewHome" tabindex="-1">
     <!-- البانر الترحيبي -->
-    <section class="hero-section">
-      <div class="hero-content">
-        <span class="hero-badge" id="heroBadge"><i class="fa-brands fa-android"></i> ألعاب أندرويد + مودات GTA SA</span>
-        <h1 class="hero-title" id="heroTitle">منصة Gaming Omar لألعاب ومودات الأندرويد</h1>
-        <p class="hero-desc" id="heroSubtitle">وجهتك الأولى لتحميل أحدث ألعاب الأندرويد المهكرة والكاملة، بالإضافة إلى أقوى مودات وتعديلات GTA San Andreas بروابط مباشرة وسريعة.</p>
-        <div class="hero-actions">
-          <button class="btn btn-primary" onclick="switchView('games')">
-            <i class="fa-solid fa-download"></i> تصفح وتحميل الألعاب
-          </button>
-          <button class="btn btn-secondary" onclick="showFavoritesOnly()">
-            <i class="fa-solid fa-heart" style="color:#ff4757;"></i> المفضلة (<span id="favCount">0</span>)
-          </button>
-          <a href="https://t.me/gamingomar_official" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="background: rgba(0, 136, 204, 0.2); border-color: #0088cc;">
-            <i class="fa-brands fa-telegram" style="color: #0088cc;"></i> قناتنا تلغرام
-          </a>
+    <section class="hero-section" aria-labelledby="heroTitle">
+      <div class="hero-aurora" aria-hidden="true"></div>
+      <div class="hero-scanlines" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-badge" id="heroBadge"><i class="fa-brands fa-android"></i> ألعاب أندرويد + مودات GTA SA</span>
+          <h1 class="hero-title" id="heroTitle">منصة Gaming Omar لألعاب ومودات الأندرويد</h1>
+          <p class="hero-desc" id="heroSubtitle">وجهتك الأولى لتحميل أحدث ألعاب الأندرويد المهكرة والكاملة، بالإضافة إلى أقوى مودات وتعديلات GTA San Andreas بروابط مباشرة وسريعة.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" onclick="switchView('games')">
+              <i class="fa-solid fa-download" aria-hidden="true"></i> تصفح وتحميل الألعاب
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg btn-fav" onclick="showFavoritesOnly()">
+              <i class="fa-solid fa-heart" aria-hidden="true"></i> المفضلة <span class="count-pill" id="favCount">0</span>
+            </button>
+            <a href="https://t.me/gamingomar_official" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg btn-telegram">
+              <i class="fa-brands fa-telegram" aria-hidden="true"></i> قناتنا تلغرام
+            </a>
+          </div>
+          <ul class="hero-trust" aria-label="مميزات الموقع">
+            <li><i class="fa-solid fa-bolt" aria-hidden="true"></i> روابط مباشرة</li>
+            <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> ملفات مفحوصة</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> بلا تسجيل</li>
+          </ul>
         </div>
       </div>
     </section>
-
-<!-- قسم ألعاب جديدة — v6.6: أحدث الألعاب المضافة كتبان لولين دائماً، قبل قسم الرائج -->
-<section class="container home-showcase" id="newGamesSection" aria-labelledby="newGamesHeading" style="display: none;">
-  <div class="showcase-header">
-    <div>
-      <span class="eyebrow">NEW — جديد</span>
-      <h2 class="section-title" id="newGamesHeading"><i class="fa-solid fa-sparkles highlight"></i> ألعاب جديدة</h2>
-      <p class="section-subtitle">أحدث الإضافات للموقع <span id="newGamesCount"></span></p>
-    </div>
-    <button class="btn btn-secondary show-all-btn" onclick="showAllGames()">عرض كل الألعاب <i class="fa-solid fa-arrow-left"></i></button>
-  </div>
-  <div id="newGamesGrid"></div>
-</section>
-
-<!-- قسم الرائج والأكثر تحميلاً -->
-<section class="container trending-section" id="trendingSection" aria-labelledby="trendingHeading" style="display: none;">
-  <div class="trending-header">
-    <h2 class="section-title" id="trendingHeading"><i class="fa-solid fa-fire highlight" aria-hidden="true"></i> الرائج الآن</h2>
-    <span class="trending-sub">الأكثر تحميلاً من طرف اللاعبين</span>
-  </div>
-  <div class="trending-scroll" id="trendingGrid"></div>
-</section>
-
-<!-- قسم مختارات عمر — v6.8: ألعاب مختارة (is_featured)، كيتسد إلا ما كانش حتى لعبة مختارة -->
-<section class="container home-showcase" id="featuredSection" aria-labelledby="featuredHeading" style="display: none;">
-  <div class="showcase-header">
-    <div>
-      <span class="eyebrow">PICK — مختارات</span>
-      <h2 class="section-title" id="featuredHeading"><i class="fa-solid fa-star highlight"></i> مختارات عمر</h2>
-      <p class="section-subtitle">أحسن الألعاب اللي اختارها عمر <span id="featuredCount"></span></p>
-    </div>
-    <button class="btn btn-secondary show-all-btn" onclick="showAllGames()">عرض كل الألعاب <i class="fa-solid fa-arrow-left"></i></button>
-  </div>
-  <div id="featuredGrid"></div>
-</section>
-
-    <!-- قسم ألعاب أندرويد — واجهة رئيسية: صفّان من الألعاب -->
-    <section class="container home-showcase" id="gamesSection">
+    <!-- ألعاب جديدة -->
+    <section class="container home-showcase" id="newGamesSection" aria-labelledby="newGamesHeading" style="display: none;">
       <div class="showcase-header">
-        <div>
-          <span class="eyebrow">01 — GAMES</span>
-          <h2 class="section-title"><i class="fa-solid fa-gamepad highlight"></i> ألعاب أندرويد</h2>
+        <div class="showcase-heading">
+          <span class="eyebrow" dir="ltr">NEW — جديد</span>
+          <h2 class="section-title" id="newGamesHeading"><span class="title-icon" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span> ألعاب جديدة</h2>
+          <p class="section-subtitle">أحدث الإضافات للموقع <span id="newGamesCount"></span></p>
+        </div>
+        <button type="button" class="btn btn-ghost show-all-btn" onclick="showAllGames()">عرض كل الألعاب <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+      </div>
+      <div id="newGamesGrid" class="rails"></div>
+    </section>
+    <!-- الرائج الآن -->
+    <section class="container trending-section" id="trendingSection" aria-labelledby="trendingHeading" style="display: none;">
+      <div class="showcase-header">
+        <div class="showcase-heading">
+          <span class="eyebrow eyebrow--rose" dir="ltr">HOT — رائج</span>
+          <h2 class="section-title" id="trendingHeading"><span class="title-icon title-icon--rose" aria-hidden="true"><i class="fa-solid fa-fire"></i></span> الرائج الآن</h2>
+          <p class="section-subtitle trending-sub">الأكثر تحميلاً من طرف اللاعبين</p>
+        </div>
+      </div>
+      <div class="trending-scroll" id="trendingGrid"></div>
+    </section>
+    <!-- مختارات عمر -->
+    <section class="container home-showcase" id="featuredSection" aria-labelledby="featuredHeading" style="display: none;">
+      <div class="showcase-header">
+        <div class="showcase-heading">
+          <span class="eyebrow eyebrow--gold" dir="ltr">PICK — مختارات</span>
+          <h2 class="section-title" id="featuredHeading"><span class="title-icon title-icon--gold" aria-hidden="true"><i class="fa-solid fa-star"></i></span> مختارات عمر</h2>
+          <p class="section-subtitle">أحسن الألعاب اللي اختارها عمر <span id="featuredCount"></span></p>
+        </div>
+        <button type="button" class="btn btn-ghost show-all-btn" onclick="showAllGames()">عرض كل الألعاب <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+      </div>
+      <div id="featuredGrid" class="rails"></div>
+    </section>
+    <!-- ألعاب أندرويد -->
+    <section class="container home-showcase" id="gamesSection" aria-labelledby="gamesHeading">
+      <div class="showcase-header">
+        <div class="showcase-heading">
+          <span class="eyebrow" dir="ltr">01 — GAMES</span>
+          <h2 class="section-title" id="gamesHeading"><span class="title-icon" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></span> ألعاب أندرويد</h2>
           <p class="section-subtitle">أحدث الألعاب المضافة <span id="gamesCount"></span></p>
         </div>
-        <button class="btn btn-secondary show-all-btn" onclick="showAllGames()">عرض كل الألعاب <i class="fa-solid fa-arrow-left"></i></button>
+        <button type="button" class="btn btn-ghost show-all-btn" onclick="showAllGames()">عرض كل الألعاب <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
       </div>
-      <div id="gamesGrid"></div>
+      <div id="gamesGrid" class="rails">
+        <div class="rail-row skeleton-block" aria-hidden="true">
+          <div class="rail-scroll">
+            <div class="skel-rail-card"><span class="skel skel-square"></span><span class="skel skel-line"></span><span class="skel skel-line skel-line--short"></span></div>
+            <div class="skel-rail-card"><span class="skel skel-square"></span><span class="skel skel-line"></span><span class="skel skel-line skel-line--short"></span></div>
+            <div class="skel-rail-card"><span class="skel skel-square"></span><span class="skel skel-line"></span><span class="skel skel-line skel-line--short"></span></div>
+            <div class="skel-rail-card"><span class="skel skel-square"></span><span class="skel skel-line"></span><span class="skel skel-line skel-line--short"></span></div>
+            <div class="skel-rail-card"><span class="skel skel-square"></span><span class="skel skel-line"></span><span class="skel skel-line skel-line--short"></span></div>
+            <div class="skel-rail-card"><span class="skel skel-square"></span><span class="skel skel-line"></span><span class="skel skel-line skel-line--short"></span></div>
+          </div>
+        </div>
+      </div>
     </section>
-
-    <!-- قسم مودات GTA SA -->
-    <section class="container home-showcase" id="modsSection">
+    <!-- مودات GTA SA -->
+    <section class="container home-showcase" id="modsSection" aria-labelledby="modsHeading">
       <div class="showcase-header">
-        <div>
-          <span class="eyebrow">02 — MODS</span>
-          <h2 class="section-title"><i class="fa-solid fa-wrench highlight"></i> مودات GTA SA</h2>
+        <div class="showcase-heading">
+          <span class="eyebrow" dir="ltr">02 — MODS</span>
+          <h2 class="section-title" id="modsHeading"><span class="title-icon" aria-hidden="true"><i class="fa-solid fa-wrench"></i></span> مودات GTA SA</h2>
           <p class="section-subtitle">أقوى مودات سان أندرياس <span id="modsHomeCount"></span></p>
         </div>
-        <button class="btn btn-secondary show-all-btn" onclick="showAllMods()">عرض كل المودات <i class="fa-solid fa-arrow-left"></i></button>
+        <button type="button" class="btn btn-ghost show-all-btn" onclick="showAllMods()">عرض كل المودات <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
       </div>
-      <div class="mods-grid" id="modsHomeGrid"></div>
+      <div class="mods-grid" id="modsHomeGrid">
+        <div class="skel-card skeleton-block" aria-hidden="true"><span class="skel skel-media"></span><span class="skel skel-line"></span><span class="skel skel-line skel-line--short"></span><span class="skel skel-btn"></span></div>
+        <div class="skel-card skeleton-block" aria-hidden="true"><span class="skel skel-media"></span><span class="skel skel-line"></span><span class="skel skel-line skel-line--short"></span><span class="skel skel-btn"></span></div>
+        <div class="skel-card skeleton-block" aria-hidden="true"><span class="skel skel-media"></span><span class="skel skel-line"></span><span class="skel skel-line skel-line--short"></span><span class="skel skel-btn"></span></div>
+        <div class="skel-card skeleton-block" aria-hidden="true"><span class="skel skel-media"></span><span class="skel skel-line"></span><span class="skel skel-line skel-line--short"></span><span class="skel skel-btn"></span></div>
+      </div>
     </section>
-
-    <!-- مساحة إعلانية جاهزة -->
+    <!-- مساحة إعلانية -->
     <div class="container">
       <div class="ad-slot">
-        <i class="fa-solid fa-rectangle-ad"></i> مساحة إعلانية - مجهزة لوضع شفرة AdSense أو أي شبكة إعلانية
+        <i class="fa-solid fa-rectangle-ad" aria-hidden="true"></i> مساحة إعلانية - مجهزة لوضع شفرة AdSense أو أي شبكة إعلانية
       </div>
     </div>
-
-    <!-- المكتبة الكاملة: بحث + تصنيفات -->
-    <section class="container mods-section" id="mods">
+    <!-- المكتبة الكاملة -->
+    <section class="container mods-section" id="mods" aria-labelledby="libraryHeading">
       <div class="section-header">
-        <h2 class="section-title"><i class="fa-solid fa-cubes highlight"></i> المكتبة الكاملة</h2>
+        <span class="eyebrow eyebrow--center" dir="ltr">LIBRARY — المكتبة</span>
+        <h2 class="section-title" id="libraryHeading"><span class="title-icon" aria-hidden="true"><i class="fa-solid fa-cubes"></i></span> المكتبة الكاملة</h2>
         <p class="section-subtitle">اختر التصنيف المفضل لديك أو استخدم محرك البحث المباشر</p>
       </div>
-
       <!-- محرك البحث -->
       <div class="search-box">
-        <i class="fa-solid fa-magnifying-glass search-icon"></i>
-        <input type="text" id="searchInput" placeholder="ابحث باسم اللعبة، ملف APK، نوع السيارة أو المود...">
+        <label for="searchInput" class="visually-hidden">ابحث في المكتبة</label>
+        <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+        <input type="search" id="searchInput" enterkeyhint="search" autocomplete="off" placeholder="ابحث باسم اللعبة، ملف APK، نوع السيارة أو المود...">
       </div>
-
       <!-- التصنيفات -->
-      <div class="categories-filter" id="categoriesBar">
-        <button class="filter-btn active" data-category="all">
-          <i class="fa-solid fa-border-all"></i> الكل
-        </button>
-        <button class="filter-btn" data-category="mods-only" onclick="filterByCategory('mods-only', this)">
-          <i class="fa-solid fa-wrench"></i> كل المودات
-        </button>
-        <button class="filter-btn fav-btn" id="favFilterBtn" onclick="toggleFavoritesFilter()">
-          <i class="fa-solid fa-heart"></i> المفضلة
-        </button>
+      <div class="chip-scroller">
+        <div class="categories-filter" id="categoriesBar" role="group" aria-label="التصنيفات">
+          <button type="button" class="filter-btn active" data-category="all">
+            <i class="fa-solid fa-border-all" aria-hidden="true"></i> الكل
+          </button>
+          <button type="button" class="filter-btn" data-category="mods-only" onclick="filterByCategory('mods-only', this)">
+            <i class="fa-solid fa-wrench" aria-hidden="true"></i> كل المودات
+          </button>
+          <button type="button" class="filter-btn fav-btn" id="favFilterBtn" onclick="toggleFavoritesFilter()">
+            <i class="fa-solid fa-heart" aria-hidden="true"></i> المفضلة
+          </button>
+        </div>
       </div>
-
-      <!-- v6.8 — فلاتر المكتبة: النوع (أزرار كتبنى من البيانات) + الحجم + وضع اللعب + الرام -->
+      <!-- فلاتر المكتبة: النوع + الحجم + وضع اللعب + الرام -->
       <div class="library-filters" id="libraryFilters">
-        <div class="genre-filter" id="genreBar" style="display: none;"></div>
+        <div class="chip-scroller">
+          <div class="genre-filter" id="genreBar" role="group" aria-label="نوع اللعبة" style="display: none;"></div>
+        </div>
         <div class="filter-row">
-          <label>الحجم:
+          <label class="select-field" for="sizeSelect">
+            <span class="select-label"><i class="fa-solid fa-file-zipper" aria-hidden="true"></i> الحجم</span>
             <select id="sizeSelect" class="sort-select">
               <option value="all">كل الأحجام</option>
               <option value="small">أقل من 500 MB</option>
@@ -195,14 +217,16 @@
               <option value="large">أكثر من 2 GB</option>
             </select>
           </label>
-          <label>وضع اللعب:
+          <label class="select-field" for="modeSelect">
+            <span class="select-label"><i class="fa-solid fa-wifi" aria-hidden="true"></i> وضع اللعب</span>
             <select id="modeSelect" class="sort-select">
               <option value="all">الكل</option>
               <option value="offline">أوفلاين</option>
               <option value="online">أونلاين</option>
             </select>
           </label>
-          <label>الرام:
+          <label class="select-field" for="ramSelect">
+            <span class="select-label"><i class="fa-solid fa-memory" aria-hidden="true"></i> الرام</span>
             <select id="ramSelect" class="sort-select">
               <option value="all">كل الرامات</option>
               <option value="2">2 GB أو أقل</option>
@@ -211,71 +235,69 @@
               <option value="6">6 GB أو أقل</option>
             </select>
           </label>
+          <label class="select-field" for="sortSelect">
+            <span class="select-label"><i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i> ترتيب</span>
+            <select id="sortSelect" class="sort-select">
+              <option value="newest">الأحدث</option>
+              <option value="downloads">الأكثر تحميلاً</option>
+              <option value="rating">الأعلى تقييماً</option>
+            </select>
+          </label>
         </div>
       </div>
-
-      <!-- ترتيب + عدد النتائج -->
+      <!-- عدد النتائج -->
       <div class="sort-row">
-        <span id="resultsCount" style="color:var(--text-gray);font-size:0.9rem;"></span>
-        <label style="color:var(--text-gray);font-size:0.9rem;">ترتيب:
-          <select id="sortSelect" class="sort-select">
-            <option value="newest">الأحدث</option>
-            <option value="downloads">الأكثر تحميلاً</option>
-            <option value="rating">الأعلى تقييماً</option>
-          </select>
-        </label>
+        <span id="resultsCount" class="results-count" aria-live="polite"></span>
       </div>
-
       <!-- خطأ في الجلب + زر إعادة المحاولة -->
-      <div id="loadError" class="alert-danger" style="display:none;text-align:center;margin-bottom:20px;">
-        <span id="loadErrorMsg"></span><br>
-        <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="reloadMods()">إعادة المحاولة</button>
+      <div id="loadError" class="state-panel state-panel--error" role="alert" style="display:none;">
+        <span class="state-icon" aria-hidden="true"><i class="fa-solid fa-triangle-exclamation"></i></span>
+        <h3 class="state-title">تعذر تحميل المحتوى</h3>
+        <p class="state-text" id="loadErrorMsg"></p>
+        <button type="button" class="btn btn-primary" onclick="reloadMods()"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> إعادة المحاولة</button>
       </div>
-
-      <!-- مؤشر التحميل -->
-      <div id="loadingIndicator" class="loading-box">
-        <i class="fa-solid fa-spinner fa-spin"></i>
-        <p>جاري جلب أحدث الألعاب والمودات...</p>
+      <!-- مؤشر التحميل (هياكل بطاقات) -->
+      <div id="loadingIndicator" class="loading-box" role="status">
+        <p class="loading-text"><i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i> جاري جلب أحدث الألعاب والمودات...</p>
+        <div class="mods-grid skeleton-grid" aria-hidden="true">
+          <div class="skel-card"><span class="skel skel-media"></span><span class="skel skel-line"></span><span class="skel skel-line skel-line--short"></span><span class="skel skel-btn"></span></div>
+          <div class="skel-card"><span class="skel skel-media"></span><span class="skel skel-line"></span><span class="skel skel-line skel-line--short"></span><span class="skel skel-btn"></span></div>
+          <div class="skel-card"><span class="skel skel-media"></span><span class="skel skel-line"></span><span class="skel skel-line skel-line--short"></span><span class="skel skel-btn"></span></div>
+          <div class="skel-card"><span class="skel skel-media"></span><span class="skel skel-line"></span><span class="skel skel-line skel-line--short"></span><span class="skel skel-btn"></span></div>
+          <div class="skel-card"><span class="skel skel-media"></span><span class="skel skel-line"></span><span class="skel skel-line skel-line--short"></span><span class="skel skel-btn"></span></div>
+          <div class="skel-card"><span class="skel skel-media"></span><span class="skel skel-line"></span><span class="skel skel-line skel-line--short"></span><span class="skel skel-btn"></span></div>
+        </div>
       </div>
-
       <!-- شبكة العرض -->
       <div class="mods-grid" id="modsGrid"></div>
-
-      <!-- زر عرض المزيد (الأداء v3.6: 24 لعبة فقط في البداية) -->
-      <div style="text-align:center; margin: 28px 0;">
-        <button id="loadMoreBtn" class="btn btn-secondary" onclick="loadMoreMods()" style="display:none; padding: 12px 32px;">عرض المزيد ⬇️</button>
+      <!-- زر عرض المزيد -->
+      <div class="load-more-wrap">
+        <button type="button" id="loadMoreBtn" class="btn btn-ghost btn-lg load-more-btn" onclick="loadMoreMods()" style="display:none;">عرض المزيد</button>
       </div>
-
-      <!-- تنبيه عند عدم وجود نتائج -->
-      <div id="noResults" class="no-results" style="display: none;">
-        <i class="fa-regular fa-face-frown"></i>
-        <h3>لا توجد عناصر مطابقة لبحثك</h3>
-        <p>جرب البحث بكلمة أخرى أو اختر تصنيفاً مختلفاً.</p>
+      <!-- لا توجد نتائج -->
+      <div id="noResults" class="state-panel no-results" style="display: none;">
+        <span class="state-icon" aria-hidden="true"><i class="fa-solid fa-ghost"></i></span>
+        <h3 class="state-title">لا توجد عناصر مطابقة لبحثك</h3>
+        <p class="state-text">جرب البحث بكلمة أخرى أو اختر تصنيفاً مختلفاً.</p>
+        <button type="button" class="btn btn-ghost" onclick="goToSearch()"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> تعديل البحث</button>
       </div>
     </section>
   </main>
-
-  <!-- صفحة من نحن — عن عمر -->
-  <section id="viewAbout" class="container page-card" style="display: none; margin: 40px auto;">
-    <img src="og-image.png" alt="Gaming Omar" class="about-banner" loading="lazy" decoding="async">
-
-    <!-- البطل: من هو عمر؟ -->
+  <!-- صفحة من نحن -->
+  <section id="viewAbout" class="container page-card" style="display: none;" aria-labelledby="aboutHeading">
+    <img src="og-image.png" alt="Gaming Omar" class="about-banner" width="1200" height="630" loading="lazy" decoding="async">
     <div class="about-hero">
       <div class="about-avatar" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></div>
       <div class="about-hero-text">
-        <span class="eyebrow">ABOUT OMAR</span>
-        <h2 class="section-title"><i class="fa-solid fa-circle-info highlight"></i> من هو عمر؟</h2>
+        <span class="eyebrow" dir="ltr">ABOUT OMAR</span>
+        <h2 class="section-title" id="aboutHeading">من هو عمر؟</h2>
         <p class="about-tagline">لاعب ومعدِّل ألعاب مغربي، كيخدم غير بالتيليفون — وصاحب منصة Gaming Omar.</p>
       </div>
     </div>
-
-    <!-- السيرة -->
     <div class="about-bio">
       <p>سلام، أنا <strong>عمر</strong>، من المغرب. كل شي كنديرو فهاد الموقع كنديرو بتيليفوني — ما عنديش بلايستيشن ولا إكس بوكس، ولكن عندي شغف كبير بالألعاب، وخصوصاً GTA San Andreas. بنيت بنفسي ستايل جرافيكس واقعي خاص بيا (SDX v7، مبني على SDX 2.0) باش اللعبة تبان بأحسن صورة ممكنة على الأندرويد.</p>
       <p>بديت منصة <strong>Gaming Omar</strong> باش اللاعبين العرب يلقاو ألعاب ومودات بروابط مباشرة وآمنة، بلا روابط كاذبة وبلا ملفات APK مزيفة. كل لعبة وكل مود هنا جربتو بنفسي فتيليفوني قبل ما نحطو. وإلا قلبتي على GTA VI، غادي تلقى عندي الأخبار والتحليلات — حيت اللعبة ما كايناش على الأندرويد، وأي واحد كيقول ليك العكس كيكذب عليك.</p>
     </div>
-
-    <!-- الإحصائيات (أرقام حية من قاعدة البيانات) -->
     <div class="about-stats">
       <div class="about-stat">
         <span class="about-stat-num" id="aboutGamesCount">…</span>
@@ -290,125 +312,127 @@
         <span class="about-stat-label">عنصر فالمكتبة</span>
       </div>
     </div>
-
-    <!-- شنو كنقدم -->
-    <h3 class="about-h3"><i class="fa-solid fa-star highlight"></i> شنو كنقدم ليك؟</h3>
+    <h3 class="about-h3"><span class="title-icon title-icon--sm" aria-hidden="true"><i class="fa-solid fa-star"></i></span> شنو كنقدم ليك؟</h3>
     <div class="about-cards">
       <div class="about-card">
-        <i class="fa-solid fa-gamepad"></i>
+        <span class="about-card-icon" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></span>
         <h4>ألعاب أندرويد</h4>
         <p>ألعاب كاملة ومهكرة وأوفلاين، بروابط تحميل مباشرة.</p>
       </div>
       <div class="about-card">
-        <i class="fa-solid fa-wrench"></i>
+        <span class="about-card-icon" aria-hidden="true"><i class="fa-solid fa-wrench"></i></span>
         <h4>مودات GTA SA</h4>
         <p>أكثر من 900 مود: سيارات، شخصيات، أسلحة، خرائط، ملابس، جرافيكس وCLEO.</p>
       </div>
       <div class="about-card">
-        <i class="fa-brands fa-youtube"></i>
+        <span class="about-card-icon" aria-hidden="true"><i class="fa-brands fa-youtube"></i></span>
         <h4>شروحات يوتيوب</h4>
         <p>تحليلات GTA VI وشروحات المودات والجرافيكس على قناتي.</p>
       </div>
       <div class="about-card">
-        <i class="fa-solid fa-clipboard-list"></i>
+        <span class="about-card-icon" aria-hidden="true"><i class="fa-solid fa-clipboard-list"></i></span>
         <h4>طلبات الألعاب</h4>
         <p>طلب اللعبة اللي بغيتي، والمجتمع كيطلب ونحن كنجيبو.</p>
       </div>
     </div>
-
-    <!-- العدة ديالي -->
-    <h3 class="about-h3"><i class="fa-solid fa-mobile-screen highlight"></i> العدة ديالي</h3>
+    <h3 class="about-h3"><span class="title-icon title-icon--sm" aria-hidden="true"><i class="fa-solid fa-mobile-screen"></i></span> العدة ديالي</h3>
     <div class="about-setup">
       <div class="about-setup-item">
-        <i class="fa-solid fa-mobile-screen"></i>
-        <div><strong>الهاتف</strong><span>Xiaomi 11 Lite 5G NE</span></div>
+        <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+        <div><strong>الهاتف</strong><span dir="ltr">Xiaomi 11 Lite 5G NE</span></div>
       </div>
       <div class="about-setup-item">
-        <i class="fa-solid fa-microchip"></i>
-        <div><strong>المعالج</strong><span>Snapdragon 778G</span></div>
+        <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+        <div><strong>المعالج</strong><span dir="ltr">Snapdragon 778G</span></div>
       </div>
       <div class="about-setup-item">
-        <i class="fa-solid fa-video"></i>
+        <i class="fa-solid fa-video" aria-hidden="true"></i>
         <div><strong>التسجيل</strong><span>60 إطار فالثانية</span></div>
       </div>
       <div class="about-setup-item">
-        <i class="fa-solid fa-palette"></i>
+        <i class="fa-solid fa-palette" aria-hidden="true"></i>
         <div><strong>الجرافيكس</strong><span>SDX v7 — ستايل واقعي خاص بيا</span></div>
       </div>
     </div>
-
-    <!-- تابعني -->
-    <h3 class="about-h3"><i class="fa-solid fa-globe highlight"></i> تابعني وتواصل معايا</h3>
+    <h3 class="about-h3"><span class="title-icon title-icon--sm" aria-hidden="true"><i class="fa-solid fa-globe"></i></span> تابعني وتواصل معايا</h3>
     <div class="about-social">
-      <a href="https://youtube.com/@omargaming-gameing" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-        <i class="fa-brands fa-youtube" style="color: #ff0000;"></i> يوتيوب — @omargaming-gameing
+      <a href="https://youtube.com/@omargaming-gameing" target="_blank" rel="noopener noreferrer" class="btn btn-secondary social-btn">
+        <i class="fa-brands fa-youtube brand-youtube" aria-hidden="true"></i> يوتيوب — <bdi>@omargaming-gameing</bdi>
       </a>
-      <a href="https://www.tiktok.com/@dax__gaminomar" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-        <i class="fa-brands fa-tiktok" style="color: #fff;"></i> تيك توك — @dax__gaminomar
+      <a href="https://www.tiktok.com/@dax__gaminomar" target="_blank" rel="noopener noreferrer" class="btn btn-secondary social-btn">
+        <i class="fa-brands fa-tiktok brand-tiktok" aria-hidden="true"></i> تيك توك — <bdi>@dax__gaminomar</bdi>
       </a>
-      <a href="https://www.instagram.com/omar_3rands/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-        <i class="fa-brands fa-instagram" style="color: #e1306c;"></i> إنستغرام — @omar_3rands
+      <a href="https://www.instagram.com/omar_3rands/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary social-btn">
+        <i class="fa-brands fa-instagram brand-instagram" aria-hidden="true"></i> إنستغرام — <bdi>@omar_3rands</bdi>
       </a>
-      <a href="https://www.facebook.com/OmarGamingvertex" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-        <i class="fa-brands fa-facebook" style="color: #1877f2;"></i> فيسبوك — Gaming Omar
+      <a href="https://www.facebook.com/OmarGamingvertex" target="_blank" rel="noopener noreferrer" class="btn btn-secondary social-btn">
+        <i class="fa-brands fa-facebook brand-facebook" aria-hidden="true"></i> فيسبوك — <bdi>Gaming Omar</bdi>
       </a>
-      <a href="https://t.me/gamingomar_official" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-        <i class="fa-brands fa-telegram" style="color: #0088cc;"></i> تيليجرام — gamingomar_official
+      <a href="https://t.me/gamingomar_official" target="_blank" rel="noopener noreferrer" class="btn btn-secondary social-btn">
+        <i class="fa-brands fa-telegram brand-telegram" aria-hidden="true"></i> تيليجرام — <bdi>gamingomar_official</bdi>
       </a>
-      <a href="mailto:gamingomarprivate@gmail.com" class="btn btn-secondary">
-        <i class="fa-solid fa-envelope" style="color: var(--accent-primary);"></i> gamingomarprivate@gmail.com
+      <a href="mailto:gamingomarprivate@gmail.com" class="btn btn-secondary social-btn">
+        <i class="fa-solid fa-envelope brand-mail" aria-hidden="true"></i> <bdi>gamingomarprivate@gmail.com</bdi>
       </a>
     </div>
-
-    <!-- الوعد -->
     <div class="about-promise">
-      <i class="fa-solid fa-shield-halved"></i>
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
       <p><strong>وعدي ليك:</strong> كل رابط فهاد الموقع جربتو بنفسي قبل ما يتحط. تحميل مباشر، بلا تسجيل، وبلا ملفات مزيفة — وGTA VI ما كايناش على الأندرويد، فما تصدقش أي APK كيدّعي العكس.</p>
     </div>
-
-    <button class="btn btn-secondary" style="margin-top: 20px;" onclick="switchView('home')">العودة للرئيسية</button>
+    <button type="button" class="btn btn-ghost page-back-btn" onclick="switchView('home')"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> العودة للرئيسية</button>
   </section>
-
   <!-- صفحة اتصل بنا -->
-  <section id="viewContact" class="container page-card" style="display: none; margin: 40px auto;">
-    <h2 class="section-title"><i class="fa-solid fa-envelope highlight"></i> اتصل بنا</h2>
-    <form class="contact-form" onsubmit="handlePublicContact(event)">
+  <section id="viewContact" class="container page-card page-card--narrow" style="display: none;" aria-labelledby="contactHeading">
+    <span class="eyebrow" dir="ltr">CONTACT</span>
+    <h2 class="section-title" id="contactHeading"><span class="title-icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span> اتصل بنا</h2>
+    <p class="page-lead">عندك سؤال، اقتراح ولا مشكل فشي رابط؟ كتب لينا وغادي نردو عليك فأقرب وقت.</p>
+    <form class="contact-form" onsubmit="handlePublicContact(event)" novalidate-off>
       <div class="form-group">
-        <label>الاسم</label>
-        <input type="text" id="contactName" required maxlength="40" placeholder="أدخل اسمك الكريم">
+        <label for="contactName">الاسم</label>
+        <input type="text" id="contactName" required minlength="2" maxlength="40" autocomplete="name" placeholder="أدخل اسمك الكريم" aria-describedby="contactNameHelp">
+        <small class="field-help" id="contactNameHelp">من 2 إلى 40 حرفاً</small>
+        <small class="field-error">اكتب اسماً من 2 إلى 40 حرفاً.</small>
       </div>
       <div class="form-group">
-        <label>البريد الإلكتروني</label>
-        <input type="email" id="contactEmail" required maxlength="120" placeholder="name@example.com">
+        <label for="contactEmail">البريد الإلكتروني</label>
+        <input type="email" id="contactEmail" required maxlength="120" autocomplete="email" inputmode="email" dir="ltr" placeholder="name@example.com" aria-describedby="contactEmailHelp">
+        <small class="field-help" id="contactEmailHelp">سنستعمله فقط للرد عليك</small>
+        <small class="field-error">اكتب بريداً إلكترونياً صحيحاً.</small>
       </div>
       <div class="form-group">
-        <label>الرسالة</label>
-        <textarea id="contactMsg" rows="5" required maxlength="2000" placeholder="اكتب طلبك أو استفسارك هنا..."></textarea>
+        <label for="contactMsg">الرسالة</label>
+        <textarea id="contactMsg" rows="5" required minlength="2" maxlength="2000" placeholder="اكتب طلبك أو استفسارك هنا..." aria-describedby="contactMsgHelp"></textarea>
+        <small class="field-help" id="contactMsgHelp">من 2 إلى 2000 حرف</small>
+        <small class="field-error">اكتب رسالة من 2 إلى 2000 حرف.</small>
       </div>
-      <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> إرسال</button>
+      <button type="submit" class="btn btn-primary btn-lg btn-block"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> إرسال</button>
     </form>
-    <div id="contactSuccess" class="alert-success" style="display: none; margin-top: 15px;">
-      تم استلام رسالتك بنجاح! شكراً لتواصلك.
+    <div id="contactSuccess" class="alert alert-success" role="status" style="display: none;">
+      <i class="fa-solid fa-circle-check" aria-hidden="true"></i> تم استلام رسالتك بنجاح! شكراً لتواصلك.
     </div>
   </section>
-
   <!-- صفحة طلبات الألعاب -->
-  <section id="viewRequests" class="container page-card" style="display: none; margin: 40px auto;">
-    <h2 class="section-title"><i class="fa-solid fa-clipboard-list highlight"></i> اطلب لعبة أو مود</h2>
-    <p style="color: var(--text-gray); margin: 8px 0 6px;">ما لقيتيش اللعبة اللي كتقلب عليها؟ طلبها هنا، وغادي نجيبوها ليك إن شاء الله.</p>
-    <p style="color: var(--text-gray); font-size: 0.85rem; margin: 0 0 20px;">⚠️ ما تكتبش معلومات شخصية (إيميل، رقم تيليفون، تيليجرام) فالطلب — اللائحة العامة كتبين غير اسم اللعبة والنوع والحالة.</p>
+  <section id="viewRequests" class="container page-card page-card--narrow" style="display: none;" aria-labelledby="requestsHeading">
+    <span class="eyebrow" dir="ltr">REQUESTS</span>
+    <h2 class="section-title" id="requestsHeading"><span class="title-icon" aria-hidden="true"><i class="fa-solid fa-clipboard-list"></i></span> اطلب لعبة أو مود</h2>
+    <p class="page-lead">ما لقيتيش اللعبة اللي كتقلب عليها؟ طلبها هنا، وغادي نجيبوها ليك إن شاء الله.</p>
+    <p class="notice notice--warning"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> ما تكتبش معلومات شخصية (إيميل، رقم تيليفون، تيليجرام) فالطلب — اللائحة العامة كتبين غير اسم اللعبة والنوع والحالة.</p>
     <form class="contact-form" onsubmit="handleGameRequest(event)">
       <div class="form-group">
-        <label>اسمك</label>
-        <input type="text" id="reqName" required maxlength="40" placeholder="اسمك الكريم">
+        <label for="reqName">اسمك</label>
+        <input type="text" id="reqName" required minlength="2" maxlength="40" autocomplete="nickname" placeholder="اسمك الكريم" aria-describedby="reqNameHelp">
+        <small class="field-help" id="reqNameHelp">من 2 إلى 40 حرفاً</small>
+        <small class="field-error">اكتب اسماً من 2 إلى 40 حرفاً.</small>
       </div>
       <div class="form-group">
-        <label>اسم اللعبة أو المود</label>
-        <input type="text" id="reqGameTitle" required maxlength="120" placeholder="مثال: GTA San Andreas مود سيارات">
+        <label for="reqGameTitle">اسم اللعبة أو المود</label>
+        <input type="text" id="reqGameTitle" required minlength="2" maxlength="120" dir="auto" placeholder="مثال: GTA San Andreas مود سيارات" aria-describedby="reqGameTitleHelp">
+        <small class="field-help" id="reqGameTitleHelp">من 2 إلى 120 حرفاً</small>
+        <small class="field-error">اكتب اسم اللعبة (من 2 إلى 120 حرفاً).</small>
       </div>
       <div class="form-group">
-        <label>النوع</label>
-        <select id="reqGameType" class="sort-select" style="width: 100%;">
+        <label for="reqGameType">النوع</label>
+        <select id="reqGameType" class="sort-select">
           <option>لعبة أندرويد</option>
           <option>مود GTA SA</option>
           <option>لعبة مهكرة</option>
@@ -416,178 +440,171 @@
         </select>
       </div>
       <div class="form-group">
-        <label>تفاصيل إضافية (اختياري)</label>
-        <textarea id="reqDetails" rows="3" maxlength="500" placeholder="رابط، إصدار، ولا أي تفاصيل..."></textarea>
+        <label for="reqDetails">تفاصيل إضافية (اختياري)</label>
+        <textarea id="reqDetails" rows="3" maxlength="500" placeholder="رابط، إصدار، ولا أي تفاصيل..." aria-describedby="reqDetailsHelp"></textarea>
+        <small class="field-help" id="reqDetailsHelp">500 حرف كحد أقصى</small>
       </div>
-      <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> إرسال الطلب</button>
+      <button type="submit" class="btn btn-primary btn-lg btn-block"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> إرسال الطلب</button>
     </form>
-    <div id="reqSuccess" class="alert-success" style="display: none; margin-top: 15px;">
-      تم إرسال طلبك بنجاح! شكراً لك.
+    <div id="reqSuccess" class="alert alert-success" role="status" style="display: none;">
+      <i class="fa-solid fa-circle-check" aria-hidden="true"></i> تم إرسال طلبك بنجاح! شكراً لك.
     </div>
-    <h3 style="margin: 28px 0 12px;"><i class="fa-solid fa-list highlight"></i> آخر الطلبات</h3>
+    <h3 class="sub-heading"><span class="title-icon title-icon--sm" aria-hidden="true"><i class="fa-solid fa-list"></i></span> آخر الطلبات</h3>
     <div id="requestsList" class="requests-list"></div>
-    <button class="btn btn-secondary" style="margin-top: 20px;" onclick="switchView('home')">العودة للرئيسية</button>
+    <button type="button" class="btn btn-ghost page-back-btn" onclick="switchView('home')"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> العودة للرئيسية</button>
   </section>
-
-  <!-- نافذة التفاصيل والتحميل المنبثقة -->
+  <!-- نافذة التفاصيل والتحميل -->
   <div class="modal-backdrop" id="modModal" onclick="handleBackdropClick(event)">
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" aria-label="إغلاق" onclick="closeModal()">&times;</button>
-      
-      <div class="modal-header">
-        <div style="display: flex; gap: 8px; align-items: center;">
-          <span class="card-badge" id="modalBadge" style="position: static;">التصنيف</span>
-          <span class="tag-badge" id="modalModeTag">أوفلاين</span>
-        </div>
-        <h2 id="modalTitle" style="margin-top: 8px;">اسم اللعبة / المود</h2>
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <button type="button" class="modal-close" aria-label="إغلاق" onclick="closeModal()"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <!-- المعاينة: فيديو يوتيوب أو صورة -->
+      <div id="modalMediaContainer" class="modal-media">
+        <img id="modalImg" src="" alt="صورة المعاينة" class="modal-img">
       </div>
-
-      <div>
-        <!-- مشغل فيديو يوتيوب أو صورة المعاينة -->
-        <div id="modalMediaContainer">
-          <img id="modalImg" src="" alt="صورة المعاينة" class="modal-img">
-        </div>
-
-        <!-- v6.7 — شريط صور اللعبة (screenshots): كيتعمر من app.js، مخفي إلا ما كانتش صور -->
-        <div id="modalGalleryStrip" class="gallery-strip" role="region" aria-label="لقطات الشاشة" style="display: none;"></div>
-
-        <!-- التقييم بالنجوم -->
-        <div class="rating-section">
-          <div>
-            <strong>التقييم: </strong>
-            <span id="modalRatingScore" style="color:var(--star-gold); font-weight:bold;">5.0</span> / 5 
-            <small style="color:var(--text-gray);">(<span id="modalRatingVotes">1</span> تقييم)</small>
+      <!-- شريط لقطات الشاشة -->
+      <div id="modalGalleryStrip" class="gallery-strip" role="region" aria-label="لقطات الشاشة" style="display: none;"></div>
+      <div class="modal-body">
+        <div class="modal-header">
+          <div class="modal-tags">
+            <span class="card-badge" id="modalBadge">التصنيف</span>
+            <span class="tag-badge" id="modalModeTag">أوفلاين</span>
           </div>
-          <div class="stars-interactive" id="starsRatingBox">
-            <i class="fa-solid fa-star" data-val="1"></i>
-            <i class="fa-solid fa-star" data-val="2"></i>
-            <i class="fa-solid fa-star" data-val="3"></i>
-            <i class="fa-solid fa-star" data-val="4"></i>
-            <i class="fa-solid fa-star" data-val="5"></i>
+          <h2 id="modalTitle" dir="auto">اسم اللعبة / المود</h2>
+        </div>
+        <!-- أزرار التحميل -->
+        <div id="downloadButtonsBox" class="download-box">
+          <div id="xapkWarning" class="xapk-warning" style="display: none;"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> هاد اللعبة بصيغة XAPK / APKS — خاصك تطبيق XAPK Installer (مثلا SAI ولا APKMirror Installer) باش تثبتها، حيت التثبيت العادي ما غاديش يخدم.</div>
+          <a href="#" id="modalDirectDownloadBtn" rel="noreferrer" class="btn-download-big" onclick="handleDownloadClick(event)">
+            <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i> اضغط هنا لتحميل اللعبة الآن
+          </a>
+          <!-- أزرار الملفات الإضافية (APK + Data) -->
+          <div id="extraDownloadButtons" class="extra-downloads" style="display: none;"></div>
+          <!-- سيرفرات بديلة -->
+          <div class="mirrors-group" id="mirrorsGroup" style="display: none;">
+            <a href="#" id="driveDownloadLink" target="_blank" rel="noopener noreferrer" class="btn-mirror" style="display: none;">
+              <span><i class="fa-brands fa-google-drive" aria-hidden="true"></i> سيرفر بديل (Google Drive)</span>
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </a>
+            <a href="#" id="megaDownloadLink" target="_blank" rel="noopener noreferrer" class="btn-mirror" style="display: none;">
+              <span><i class="fa-solid fa-server" aria-hidden="true"></i> سيرفر بديل (Mega)</span>
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </a>
           </div>
         </div>
-
         <!-- المواصفات -->
         <div class="specs-grid">
           <div class="spec-card">
-            <span class="spec-title"><i class="fa-solid fa-file-zipper highlight"></i> الحجم</span>
-            <span class="spec-val" id="modalSize">0 MB</span>
+            <span class="spec-title"><i class="fa-solid fa-file-zipper" aria-hidden="true"></i> الحجم</span>
+            <span class="spec-val" id="modalSize" dir="auto">0 MB</span>
           </div>
           <div class="spec-card">
-            <span class="spec-title"><i class="fa-brands fa-android highlight"></i> النظام</span>
-            <span class="spec-val" id="modalVersion">Android 5.0+</span>
+            <span class="spec-title"><i class="fa-brands fa-android" aria-hidden="true"></i> النظام</span>
+            <span class="spec-val" id="modalVersion" dir="auto">Android 5.0+</span>
           </div>
           <div class="spec-card">
-            <span class="spec-title"><i class="fa-solid fa-memory highlight"></i> الرام</span>
-            <span class="spec-val" id="modalRam">2 GB</span>
+            <span class="spec-title"><i class="fa-solid fa-memory" aria-hidden="true"></i> الرام</span>
+            <span class="spec-val" id="modalRam" dir="auto">2 GB</span>
           </div>
           <div class="spec-card">
-            <span class="spec-title"><i class="fa-solid fa-microchip highlight"></i> المعالج</span>
-            <span class="spec-val" id="modalGpu">Mali/Adreno</span>
+            <span class="spec-title"><i class="fa-solid fa-microchip" aria-hidden="true"></i> المعالج</span>
+            <span class="spec-val" id="modalGpu" dir="auto">Mali/Adreno</span>
           </div>
           <div class="spec-card">
-            <span class="spec-title"><i class="fa-solid fa-download highlight"></i> التنزيلات</span>
+            <span class="spec-title"><i class="fa-solid fa-download" aria-hidden="true"></i> التنزيلات</span>
             <span class="spec-val" id="modalDownloads">0</span>
           </div>
           <div class="spec-card">
-            <span class="spec-title"><i class="fa-solid fa-wifi highlight"></i> وضع اللعب</span>
+            <span class="spec-title"><i class="fa-solid fa-wifi" aria-hidden="true"></i> وضع اللعب</span>
             <span class="spec-val" id="modalModeVal">أوفلاين</span>
           </div>
         </div>
-
-        <!-- الوصف -->
-        <div style="margin-bottom: 16px;">
-          <h4 style="margin-bottom: 6px;"><i class="fa-solid fa-align-right highlight"></i> الوصف ومميزات الملف:</h4>
-          <p id="modalDesc" style="color: var(--text-gray); white-space: pre-line;"></p>
-        </div>
-
-        <!-- v6.9 — أزرار التحميل كتبان نيشان (بلا عداد) -->
-        <div id="downloadButtonsBox">
-          <!-- v6.8 — تحذير XAPK/APKS: كيبان غير للألعاب بصيغة xapk/apks -->
-          <div id="xapkWarning" class="xapk-warning" style="display: none;">⚠️ هاد اللعبة بصيغة XAPK / APKS — خاصك تطبيق XAPK Installer (مثلا SAI ولا APKMirror Installer) باش تثبتها، حيت التثبيت العادي ما غاديش يخدم.</div>
-          <a href="#" id="modalDirectDownloadBtn" rel="noreferrer" class="btn-download-big" onclick="handleDownloadClick(event)">
-            <i class="fa-solid fa-cloud-arrow-down"></i> اضغط هنا لتحميل اللعبة الآن
-          </a>
-
-          <!-- v6.5 — أزرار الملفات الإضافية (APK + Data) — كيتعمرو من app.js -->
-          <div id="extraDownloadButtons" style="display: none;"></div>
-
-          <!-- سيرفرات بديلة إن وجدت -->
-          <div class="mirrors-group" id="mirrorsGroup" style="display: none; margin-top: 10px;">
-            <a href="#" id="driveDownloadLink" target="_blank" rel="noopener noreferrer" class="btn-mirror" style="display: none;">
-              <span><i class="fa-brands fa-google-drive highlight"></i> سيرفر بديل (Google Drive)</span>
-              <i class="fa-solid fa-arrow-left"></i>
-            </a>
-            <a href="#" id="megaDownloadLink" target="_blank" rel="noopener noreferrer" class="btn-mirror" style="display: none;">
-              <span><i class="fa-solid fa-server highlight"></i> سيرفر بديل (Mega)</span>
-              <i class="fa-solid fa-arrow-left"></i>
-            </a>
+        <!-- التقييم بالنجوم -->
+        <div class="rating-section">
+          <div class="rating-summary">
+            <i class="fa-solid fa-star rating-star-icon" aria-hidden="true"></i>
+            <span class="rating-score" id="modalRatingScore">5.0</span><span class="rating-max">/ 5</span>
+            <small class="rating-votes">(<span id="modalRatingVotes">1</span> تقييم)</small>
+          </div>
+          <div class="rating-vote">
+            <span class="rating-vote-label">قيّم اللعبة:</span>
+            <div class="stars-interactive" id="starsRatingBox" aria-label="اختر تقييمك من 1 إلى 5 نجوم">
+              <i class="fa-solid fa-star" data-val="1" title="1"></i>
+              <i class="fa-solid fa-star" data-val="2" title="2"></i>
+              <i class="fa-solid fa-star" data-val="3" title="3"></i>
+              <i class="fa-solid fa-star" data-val="4" title="4"></i>
+              <i class="fa-solid fa-star" data-val="5" title="5"></i>
+            </div>
           </div>
         </div>
-
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px;">
-          <small class="secure-tag"><i class="fa-solid fa-shield-halved"></i> ملف آمن ومفحوص 100%</small>
-          <button class="report-link-btn" onclick="reportCurrentMod()">
-            <i class="fa-solid fa-triangle-exclamation"></i> إبلاغ عن رابط لا يعمل
+        <!-- الوصف -->
+        <div class="modal-desc-block">
+          <h3 class="modal-subhead"><i class="fa-solid fa-align-right" aria-hidden="true"></i> الوصف ومميزات الملف</h3>
+          <p id="modalDesc" class="modal-desc" dir="auto"></p>
+        </div>
+        <div class="modal-trust-row">
+          <small class="secure-tag"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> ملف آمن ومفحوص 100%</small>
+          <button type="button" class="report-link-btn" onclick="reportCurrentMod()">
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> إبلاغ عن رابط لا يعمل
           </button>
         </div>
-
-        <!-- صندوق التعليقات -->
+        <!-- التعليقات -->
         <div class="comments-box">
-          <h4><i class="fa-solid fa-comments highlight"></i> تعليقات اللاعبين (<span id="commentsCount">0</span>)</h4>
+          <h3 class="modal-subhead"><i class="fa-solid fa-comments" aria-hidden="true"></i> تعليقات اللاعبين <span class="count-pill" id="commentsCount">0</span></h3>
           <div class="comments-list" id="commentsList"></div>
-          
-          <form onsubmit="handlePostComment(event)" style="display: flex; gap: 8px; margin-top: 10px;">
-            <input type="text" id="commentAuthor" required maxlength="40" placeholder="اسمك" style="width: 30%;">
-            <input type="text" id="commentText" required maxlength="1000" placeholder="اكتب رأيك في اللعبة..." style="flex-grow: 1;">
-            <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-paper-plane"></i></button>
+          <form class="comment-form" onsubmit="handlePostComment(event)">
+            <div class="form-group comment-form-name">
+              <label for="commentAuthor">اسمك</label>
+              <input type="text" id="commentAuthor" required minlength="2" maxlength="40" autocomplete="nickname" placeholder="اسمك">
+              <small class="field-error">من 2 إلى 40 حرفاً.</small>
+            </div>
+            <div class="form-group comment-form-text">
+              <label for="commentText">تعليقك</label>
+              <input type="text" id="commentText" required minlength="2" maxlength="1000" dir="auto" placeholder="اكتب رأيك في اللعبة...">
+              <small class="field-error">من 2 إلى 1000 حرف.</small>
+            </div>
+            <button type="submit" class="btn btn-primary comment-submit" aria-label="نشر التعليق"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span>نشر</span></button>
           </form>
         </div>
       </div>
     </div>
   </div>
-
   <!-- نافذة تعريف بالمطور -->
   <div class="modal-backdrop" id="devModal" onclick="handleDevBackdropClick(event)">
     <div class="modal-dialog dev-dialog" role="dialog" aria-modal="true" aria-labelledby="devTitle">
-      <button class="modal-close" aria-label="إغلاق" onclick="closeDevModal()">&times;</button>
-
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <button type="button" class="modal-close" aria-label="إغلاق" onclick="closeDevModal()"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       <div class="dev-header">
-        <div class="dev-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+        <div class="dev-avatar" aria-hidden="true"><i class="fa-solid fa-user-astronaut"></i></div>
         <h2 id="devTitle">تعريف بالمطور</h2>
-        <span class="dev-role"><i class="fa-solid fa-gamepad"></i> مؤسس ومطور موقع Gaming Omar</span>
+        <span class="dev-role"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> مؤسس ومطور موقع Gaming Omar</span>
       </div>
-
-      <!-- عدّل هاد النص كيفما بغيتي -->
       <p class="dev-bio">
         أنا عمر، صاحب موقع <strong>Gaming Omar</strong>. دّيت على عاتقي نجمع ليكم أحسن ألعاب الأندرويد ومودات GTA San Andreas بروابط مباشرة، وكنتابع الموقع وكنطوّرو باش يبقى سريع وسهل الاستعمال.
       </p>
-
       <div class="dev-links">
         <a href="https://t.me/gamingomar_official" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          <i class="fa-brands fa-telegram" style="color:#0088cc;"></i> تيليجرام
+          <i class="fa-brands fa-telegram brand-telegram" aria-hidden="true"></i> تيليجرام
         </a>
         <a href="https://youtube.com/@omargaming-gameing?si=IEUVp8zXcXEOQ54o" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          <i class="fa-brands fa-youtube" style="color:#ff0000;"></i> يوتيوب
+          <i class="fa-brands fa-youtube brand-youtube" aria-hidden="true"></i> يوتيوب
         </a>
         <a href="https://www.facebook.com/OmarGamingvertex" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          <i class="fa-brands fa-facebook" style="color:#1877f2;"></i> فيسبوك
+          <i class="fa-brands fa-facebook brand-facebook" aria-hidden="true"></i> فيسبوك
         </a>
       </div>
-
-      <button type="button" class="btn btn-primary dev-contact-btn" onclick="closeDevModal(); switchView('contact')">
-        <i class="fa-solid fa-envelope"></i> تواصل معي
+      <button type="button" class="btn btn-primary btn-lg dev-contact-btn" onclick="closeDevModal(); switchView('contact')">
+        <i class="fa-solid fa-envelope" aria-hidden="true"></i> تواصل معي
       </button>
     </div>
   </div>
-
-  <!-- التذييل الرسمي بروابط حساباتك الحقيقية التي تفتح بنقرة واحدة -->
+  <!-- التذييل -->
   <footer class="footer">
     <div class="container footer-content">
-      <div>
-        <div class="logo">
-          <i class="fa-solid fa-gamepad logo-icon"></i>
-          <span>Gaming <span class="highlight">Omar</span></span>
+      <div class="footer-brand">
+        <div class="logo logo--static">
+          <span class="logo-icon" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></span>
+          <span class="logo-text" dir="ltr">Gaming <span class="highlight">Omar</span></span>
         </div>
         <p>موقعك العربي الموثوق لتحميل أحدث ألعاب الأندرويد المهكرة ومودات GTA SA الأصلية بروابط مباشرة وسريعة.</p>
       </div>
@@ -595,49 +612,43 @@
         <h4>الأقسام الرئيسية</h4>
         <ul id="footerCats"></ul>
       </div>
-      <div>
+      <div class="footer-community">
         <h4>مجتمع Gaming Omar</h4>
         <div class="social-icons">
-          <a href="https://youtube.com/@omargaming-gameing?si=IEUVp8zXcXEOQ54o" target="_blank" rel="noopener noreferrer" title="قناة يوتيوب الرسمية">
-            <i class="fa-brands fa-youtube"></i>
+          <a href="https://youtube.com/@omargaming-gameing?si=IEUVp8zXcXEOQ54o" target="_blank" rel="noopener noreferrer" title="قناة يوتيوب الرسمية" aria-label="قناة يوتيوب الرسمية" class="si-youtube">
+            <i class="fa-brands fa-youtube" aria-hidden="true"></i>
           </a>
-          <a href="https://t.me/gamingomar_official" target="_blank" rel="noopener noreferrer" title="قناة التيليجرام الرسمية">
-            <i class="fa-brands fa-telegram"></i>
+          <a href="https://t.me/gamingomar_official" target="_blank" rel="noopener noreferrer" title="قناة التيليجرام الرسمية" aria-label="قناة التيليجرام الرسمية" class="si-telegram">
+            <i class="fa-brands fa-telegram" aria-hidden="true"></i>
           </a>
-          <a href="https://www.facebook.com/OmarGamingvertex" target="_blank" rel="noopener noreferrer" title="صفحة الفيسبوك الرسمية">
-            <i class="fa-brands fa-facebook-f"></i>
+          <a href="https://www.facebook.com/OmarGamingvertex" target="_blank" rel="noopener noreferrer" title="صفحة الفيسبوك الرسمية" aria-label="صفحة الفيسبوك الرسمية" class="si-facebook">
+            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
           </a>
-          <a href="https://www.tiktok.com/@dax__gaminomar" target="_blank" rel="noopener noreferrer" title="تيك توك">
-            <i class="fa-brands fa-tiktok"></i>
+          <a href="https://www.tiktok.com/@dax__gaminomar" target="_blank" rel="noopener noreferrer" title="تيك توك" aria-label="تيك توك" class="si-tiktok">
+            <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
           </a>
-          <a href="https://www.instagram.com/omar_3rands/" target="_blank" rel="noopener noreferrer" title="إنستغرام">
-            <i class="fa-brands fa-instagram"></i>
+          <a href="https://www.instagram.com/omar_3rands/" target="_blank" rel="noopener noreferrer" title="إنستغرام" aria-label="إنستغرام" class="si-instagram">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
           </a>
         </div>
       </div>
     </div>
-    <div class="footer-bottom">
+    <div class="container footer-bottom">
       <p>&copy; <span id="yearSpan"></span> Gaming Omar - جميع الحقوق محفوظة لعشاق ألعاب الأندرويد.</p>
       <button type="button" class="dev-btn" id="devBtn" onclick="openDevModal()" aria-haspopup="dialog">
-        <i class="fa-solid fa-code"></i> تعريف بالمطور
+        <i class="fa-solid fa-code" aria-hidden="true"></i> تعريف بالمطور
       </button>
     </div>
   </footer>
-
-  <!-- شريط التنقل السفلي (كيبان فالهاتف فقط) — 6 عناصر: الرئيسية، بحث، الألعاب، المودات، المكتبة، المطور (كيحل نافذة "تعريف بالمطور") -->
+  <!-- شريط التنقل السفلي (الهاتف والتابلت) — 5 عناصر -->
   <nav class="bottom-nav" aria-label="التنقل">
-    <button class="bn-item active" data-view="home" onclick="switchView('home')"><i class="fa-solid fa-house"></i><span>الرئيسية</span></button>
-    <button class="bn-item" data-view="search" onclick="goToSearch()"><i class="fa-solid fa-magnifying-glass"></i><span>بحث</span></button>
-    <button class="bn-item" data-view="games" onclick="switchView('games')"><i class="fa-solid fa-gamepad"></i><span>الألعاب</span></button>
-    <button class="bn-item" data-view="mods" onclick="switchView('mods')"><i class="fa-solid fa-wrench"></i><span>المودات</span></button>
-    <button class="bn-item" data-view="library" onclick="switchView('library')"><i class="fa-solid fa-book-open"></i><span>المكتبة</span></button>
-    <button class="bn-item" onclick="openDevModal()" aria-haspopup="dialog"><i class="fa-solid fa-code"></i><span>المطور</span></button>
+    <button type="button" class="bn-item active" data-view="home" onclick="switchView('home')"><i class="fa-solid fa-house" aria-hidden="true"></i><span>الرئيسية</span></button>
+    <button type="button" class="bn-item" data-view="games" onclick="switchView('games')"><i class="fa-solid fa-gamepad" aria-hidden="true"></i><span>الألعاب</span></button>
+    <button type="button" class="bn-item bn-search" data-view="search" onclick="goToSearch()"><span class="bn-search-disc" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span><span>بحث</span></button>
+    <button type="button" class="bn-item" data-view="mods" onclick="switchView('mods')"><i class="fa-solid fa-wrench" aria-hidden="true"></i><span>المودات</span></button>
+    <button type="button" class="bn-item bn-more" id="navToggle" aria-label="القائمة" aria-controls="navLinks"><i class="fa-solid fa-bars" aria-hidden="true"></i><span>المزيد</span></button>
   </nav>
-
-  <!-- v6.2.1 — ?v= كيكسر كاش المتصفح: app.js كان كيتحمل بنفس الاسم،
-       والمتصفحات اللي حملات v6.1/v6.2 قبل النشر كيبقاو خدامين بالنسخة
-       القديمة حتى يسالي max-age=600 ديال GitHub Pages -->
   <script src="supabase-client.js"></script>
-  <script src="app.js?v=6.9"></script>
+  <script src="app.js?v=7.1"></script>
 </body>
 </html>

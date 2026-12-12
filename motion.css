@@ -1,0 +1,80 @@
+/* motion.css — Prompt Motion + itshover inspired trial (12 Dec 2026)
+   Principles borrowed: springs with tiny overshoot, one element morphing
+   states (button -> press -> ripple), icons that move with intent on
+   hover/tap, content swapping with short blur. No libraries, transform/
+   opacity only, mobile-first, reduced-motion respected. */
+:root{--spring-soft:cubic-bezier(.34,1.4,.64,1);--t-icon:320ms}
+
+/* --- Reveal on scroll (JS adds .in; no-JS = fully visible) --- */
+.js-motion .reveal{opacity:0;transform:translateY(18px);filter:blur(4px);
+  transition:opacity 520ms var(--ease),transform 520ms var(--spring-soft),filter 520ms var(--ease);
+  transition-delay:calc(var(--rd,0)*70ms)}
+.js-motion .reveal.in{opacity:1;transform:none;filter:none}
+
+/* --- Card shine sweep + deeper lift (hover-capable only) --- */
+.mod-card,.rail-card,.trending-card{position:relative}
+.mod-card::after,.trending-card::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,var(--sheen) 48%,transparent 62%);
+  transform:translateX(130%);opacity:0}
+@media (hover:hover) and (pointer:fine){
+  .mod-card:hover,.rail-card:hover,.trending-card:hover{transform:translateY(-6px) scale(1.012);
+    transition:transform 300ms var(--spring-soft),border-color var(--t-base) var(--ease),box-shadow var(--t-base) var(--ease)}
+  .mod-card:hover::after,.trending-card:hover::after{transform:translateX(-130%);opacity:.35;
+    transition:transform 650ms var(--ease),opacity 200ms var(--ease)}
+  .mod-card:hover .card-img,.trending-card:hover .trending-img,.rail-card:hover .rail-img-wrap img{transform:scale(1.07)}
+}
+/* Tap feedback on touch: quick spring squash */
+.mod-card:active,.rail-card:active,.trending-card:active{transform:scale(.97);transition:transform 120ms var(--spring-soft)}
+
+/* --- itshover-style animated icons (Font Awesome glyphs, CSS motion) --- */
+.btn i,.filter-btn i,.nav-link i,.bn-item i,.bn-more i,.show-all-btn i,.social-btn i,.title-icon i{
+  display:inline-block;transition:transform var(--t-icon) var(--spring-soft)}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover .fa-download,.btn-download-big:hover .fa-download{animation:icon-drop 560ms var(--spring-soft)}
+  .btn:hover .fa-arrow-left,.show-all-btn:hover .fa-arrow-left{transform:translateX(-4px)}
+  .btn:hover .fa-arrow-right{transform:translateX(4px)}
+  .btn:hover .fa-paper-plane,.btn-telegram:hover i,.floating-community-btn:hover i{transform:translate(-2px,-2px) rotate(-8deg)}
+  .nav-icon-btn:hover i,.nav-search-btn:hover i{animation:icon-wiggle 480ms var(--spring-soft)}
+  .social-btn:hover i{transform:translateY(-3px) scale(1.15)}
+  .filter-btn:hover i{transform:scale(1.2) rotate(-6deg)}
+  .section-header:hover .title-icon i,.showcase-header:hover .title-icon i{animation:icon-wiggle 520ms var(--spring-soft)}
+}
+@keyframes icon-drop{0%{transform:translateY(0)}40%{transform:translateY(4px)}70%{transform:translateY(-2px)}100%{transform:translateY(0)}}
+@keyframes icon-wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-12deg) scale(1.12)}65%{transform:rotate(9deg) scale(1.12)}}
+/* Favorite heart: pop on tap even without hover */
+.fav-card-btn:active i,.btn-fav:active i,.fav-btn:active i{animation:icon-pop 380ms var(--spring-soft)}
+@keyframes icon-pop{0%{transform:scale(1)}45%{transform:scale(1.45)}100%{transform:scale(1)}}
+/* Bottom-nav active icon springs up */
+.bn-item:is(.active,[aria-current="page"]) i,.bn-more:is(.active,[aria-current="page"]) i{
+  transform:translateY(-2px) scale(1.18);transition:transform 340ms var(--spring-soft)}
+/* Filter pill morph-pop when activated */
+.filter-btn.active{animation:pill-pop 320ms var(--spring-soft)}
+@keyframes pill-pop{0%{transform:scale(.92)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+
+/* --- Button ripple (JS-injected span, Prompt Motion state morph) --- */
+.btn,.filter-btn,.btn-download-big{overflow:hidden}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.35);
+  transform:scale(0);animation:ripple-go 550ms var(--ease) forwards}
+@keyframes ripple-go{to{transform:scale(2.6);opacity:0}}
+
+/* --- Hero entrance: badge/title/desc/actions stagger with blur-swap --- */
+.js-motion .hero-badge,.js-motion .hero-title,.js-motion .hero-desc,.js-motion .hero-actions{
+  animation:hero-in 640ms var(--spring-soft) backwards}
+.js-motion .hero-title{animation-delay:90ms}.js-motion .hero-desc{animation-delay:180ms}
+.js-motion .hero-actions{animation-delay:270ms}
+@keyframes hero-in{from{opacity:0;transform:translateY(16px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+
+/* --- Floating Telegram button gentle bob (pauses on hover) --- */
+.floating-community-btn{animation:bob 3.2s ease-in-out infinite}
+.floating-community-btn:hover,.floating-community-btn:active{animation:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* --- Reduced motion: kill everything added here --- */
+@media (prefers-reduced-motion:reduce){
+  .js-motion .reveal,.js-motion .hero-badge,.js-motion .hero-title,.js-motion .hero-desc,.js-motion .hero-actions{
+    opacity:1!important;transform:none!important;filter:none!important;animation:none!important;transition:none!important}
+  .floating-community-btn,.filter-btn.active{animation:none!important}
+  .mod-card::after,.trending-card::after{display:none!important}
+  .btn i,.filter-btn i,.nav-link i,.bn-item i,.bn-more i,.show-all-btn i,.social-btn i,.title-icon i{transition:none!important;animation:none!important}
+  .ripple{display:none!important}
+}

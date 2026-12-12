@@ -1,0 +1,7 @@
+/* ARC trial: glowing spring arc indicator on bottom nav (reel-inspired) */
+.bottom-nav{overflow:visible}
+.bn-arc{position:absolute;top:-7px;left:0;width:56px;height:16px;pointer-events:none;z-index:2;will-change:transform;filter:drop-shadow(0 0 6px var(--primary-glow,rgba(86,245,155,.8))) drop-shadow(0 2px 10px var(--primary-glow,rgba(86,245,155,.5)))}
+.bn-arc path{fill:none;stroke:var(--primary,#56F59B);stroke-width:3;stroke-linecap:round}
+.bn-arc .arc-core{stroke:#eafff3;stroke-width:1.4;opacity:.9}
+.bn-item:is(.active,[aria-current="page"])::after{display:none}/* arc replaces dot */
+@media (prefers-reduced-motion:reduce){.bn-arc{transition:none}}

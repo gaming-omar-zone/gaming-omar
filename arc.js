@@ -14,7 +14,10 @@
   function centerOf(el){var n=nav.getBoundingClientRect(),r=el.getBoundingClientRect();
     return r.left-n.left+r.width/2;}
   function activeEl(){return nav.querySelector('.bn-item.active')||items[0];}
-  function setTarget(cx){target=cx;}
+  function setTarget(cx,el){target=cx;
+    // Crown ABOVE the button, never across its icon: the search disc
+    // protrudes ~24px above the bar, so its arc rides higher.
+    if(el) svg.style.top=el.classList.contains('bn-search')?'-38px':'-15px';}
   function step(){
     var k=0.16,d=0.78; // stiffness, damping -> slight overshoot
     [ [L,target-W/2],[R,target+W/2] ].forEach(function(p){
@@ -25,11 +28,12 @@
     if(Math.abs(L.v)+Math.abs(R.v)>0.05||Math.abs(target-cx)>0.5){raf=requestAnimationFrame(step);}
     else raf=null;
   }
-  function go(cx){setTarget(cx); if(reduced){L.x=cx-W/2;R.x=cx+W/2;target=cx;step();return;}
+  function go(cx,el){setTarget(cx,el); if(reduced){L.x=cx-W/2;R.x=cx+W/2;target=cx;step();return;}
     if(!raf) raf=requestAnimationFrame(step);}
-  function snap(){go(centerOf(activeEl()));}
+  function snap(){var el=activeEl();go(centerOf(el),el);}
   // init without animation
-  var c0=centerOf(activeEl()); L.x=c0-W/2;R.x=c0+W/2;target=c0;step();
+  var el0=activeEl(),c0=centerOf(el0); setTarget(c0,el0);
+  L.x=c0-W/2;R.x=c0+W/2;target=c0;step();
   new MutationObserver(snap).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
   addEventListener('resize',snap);
   // drag the light along the bar
